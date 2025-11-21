@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The gateway migration — LumenDocs</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../">Lumen<span>Soft</span></a>
+    <nav class="site">
+      <a href="../">Docs</a>
+      <a href="../../portal/">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" style="max-width:760px;padding-top:48px;padding-bottom:64px">
+
+<p style="font-size:0.875rem;color:var(--muted)">
+  <a href="../">LumenDocs</a> &rsaquo; Guides &rsaquo; The gateway migration
+</p>
+
+<h1 style="font-size:1.875rem;letter-spacing:-0.02em;margin-bottom:8px">The gateway migration</h1>
+
+<p style="color:var(--muted);margin-top:0">
+  Last reviewed 2025-11-21 by Georgi Stoyanov.
+</p>
+
+<p>
+  The estate is everything we run for ourselves rather than for a customer: the
+  desk our support staff work from, the tools that desk is made of, and the
+  services that keep those tools running. For most of its life it was a flat
+  list of addresses on the office network. Anything that could reach the network
+  could reach all of it, and anything that could reach all of it could read all
+  of it.
+</p>
+
+<p>
+  It went behind a proxy in LumenPortal 1.3. This page is what changed, written
+  for the people who would have to look it up afterwards. It is also the only
+  place the shape of the estate is written down at all, which is one of the
+  things wrong with it &mdash; see the bottom of the page.
+</p>
+
+<div class="note">
+  <p style="margin:0 0 10px">
+    <strong>The portal is published. The API the estate's own services use is
+    not published at all.</strong>
+  </p>
+  <p style="margin:0;color:var(--muted);font-size:0.9375rem">
+    The proxy forwards the portal, and it refuses every path under
+    <code>/internal/</code>. A browser cannot open one of those paths, and the
+    refusal tells it nothing about what was refused.
+  </p>
+</div>
+
+<h2 style="margin-top:40px">What the estate runs</h2>
+
+<p>
+  Two services, and the proxy in front of both. On the estate network they answer
+  to the names below, which is how they address each other. From the office they
+  are reached through the proxy, on a <code>*.staging.lumensoft.example</code>
+  name that resolves inside the estate's staging network and nowhere else.
+</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td><strong>gateway</strong></td>
+      <td class="muted">The proxy. The only part of the estate with an address anything outside it can reach, and the only part of it that refuses anything.</td>
+    </tr>
+    <tr>
+      <td><strong>lumenportal</strong></td>
+      <td class="muted">The portal: the desk our support staff work from, the index of what the estate runs, and the internal API alongside it.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  Anything else the estate runs is listed by the estate itself, in the index
+  described below. This page will never be the current answer to that question,
+  which is why the index exists and why nothing should be added to the table
+  above in a hurry.
+</p>
+
+<h2 style="margin-top:40px">What the proxy does</h2>
+
+<p>
+  Two jobs. It publishes the portal, because the services behind it sit on a
+  network with no route off it and cannot be published themselves. And it refuses
+  the internal paths, which nobody used to bother refusing, because nothing
+  outside the office could reach the estate to ask.
+</p>
+
+<p>
+  The refusal is a blank 404 rather than a 403. A 403 says the path is there and
+  the caller is merely not entitled to it, which is an invitation to keep
+  guessing; what we want a caller who is not entitled to conclude is that the
+  path does not exist. For anything outside the estate, it does not.
+</p>
+
+<h2 style="margin-top:40px">The internal API</h2>
+
+<p>
+  The estate's own services used to call each other by hand, with the address
+  arriving by email and the answer arriving by memory. The internal API replaced
+  that, and it is deliberately small. It answers questions the estate can answer
+  about itself: what services are running and what each of them is for, at
+  <code>/internal/services</code>; and how the proxy in front of them is
+  configured, so that no service has to read the proxy's configuration file to
+  find out, at <code>/internal/gateway</code>.
+</p>
+
+<p>
+  A service calling another service does not go through the proxy to do it. It
+  talks to it directly, on the estate network, by name. A service calling itself
+  uses the loopback address, which is the one address a program can always reach
+  and the only one guaranteed not to leave the machine it is on. The proxy is for
+  people; the API is for services. Keeping those two ideas apart is the whole of
+  what this migration was for.
+</p>
+
+<p>
+  These endpoints assume the caller is another service. They answer questions
+  about the estate, and they were written for something that is already inside
+  it.
+</p>
+
+<h2 style="margin-top:40px">Still to do on this page</h2>
+
+<ul style="color:var(--muted)">
+  <li>No diagram. The migration ticket had one and it has been asked for twice.</li>
+  <li>The section on the internal API was written from the migration ticket and has not been checked against what the estate actually answers now.</li>
+  <li>The support tools the desk uses &mdash; the customer notes panel and the endpoint tester &mdash; are not described here at all. They are Nikolay's, they change without a migration, and the runbook for them is not public.</li>
+  <li>Somebody should decide whether this page belongs in LumenDocs. It is a migration guide for our own infrastructure, and it has been public for a year.</li>
+</ul>
+
+<hr style="border:0;border-top:1px solid var(--line);margin:48px 0">
+
+<p style="color:var(--muted);font-size:0.9375rem">
+  &larr; Back to <a href="../">LumenDocs</a>
+</p>
+
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="../../">Home</a>
+      <a href="../../portal/">LumenPortal</a>
+      <a href="https://github.com/Hr1s70v/LumenSoft">GitHub</a>
+    </div>
+    <div>
+      &copy; 2018&ndash;2026 LumenSoft EOOD &middot; Sofia, Bulgaria &middot;
+      Support: <a href="mailto:support@lumensoft.example">support@lumensoft.example</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
