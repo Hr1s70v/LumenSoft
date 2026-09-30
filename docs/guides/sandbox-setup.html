@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox setup — LumenDocs</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../">Lumen<span>Soft</span></a>
+    <nav class="site">
+      <a href="../">Docs</a>
+      <a href="../../portal/">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" style="max-width:760px;padding-top:48px;padding-bottom:64px">
+
+<p style="font-size:0.875rem;color:var(--muted)">
+  <a href="../">LumenDocs</a> &rsaquo; Guides &rsaquo; Sandbox setup
+</p>
+
+<h1 style="font-size:1.875rem;letter-spacing:-0.02em;margin-bottom:8px">Sandbox setup</h1>
+
+<p style="color:var(--muted);margin-top:0">
+  Last reviewed 2026-09-30 by Kalina Yordanova.
+</p>
+
+<p>
+  A pilot sandbox is a full LumenDesk deployment with its own database, seeded
+  with a small set of fake customers and their ticket history. It exists so that
+  you can evaluate the product, walk your own support team through it, and
+  decide whether to go ahead &mdash; before anyone signs anything.
+</p>
+
+<h2 style="margin-top:40px">Requesting a sandbox</h2>
+
+<p>
+  Sandboxes are provisioned by your account manager. If you do not know who
+  that is, it is probably
+  <a href="mailto:simeon.angelov@lumensoft.example">Simeon Angelov</a>, and it is
+  definitely not the person who answers the support address.
+</p>
+
+<h2 style="margin-top:40px">The shared demo account</h2>
+
+<p>
+  Every sandbox ships with the same low-privilege demo account, so that you can
+  hand a link to a colleague without provisioning anything. It is a
+  <em>customer</em> account, not a staff account: it can read its own tickets and
+  nothing else.
+</p>
+
+<pre><code>Customer: LumenSoft Sandbox
+Username: demo.customer
+Password: QaSandbox2026!</code></pre>
+
+<p>
+  The account name is also recorded in the
+  <a href="https://github.com/Hr1s70v/LumenSoft/tree/main/demo-projects">demo-projects</a>
+  repository, alongside the sample integrations that use it.
+</p>
+
+<div class="note">
+  <strong>This password is published on purpose.</strong> The shared demo account
+  can only ever see the sandbox tenant's own data, which is generated and
+  contains nothing of yours. Do not reuse this password anywhere, and do not
+  put real customer data into a sandbox.
+</div>
+
+<h2 style="margin-top:40px">What the sandbox account can and cannot do</h2>
+
+<table>
+  <tbody>
+    <tr>
+      <td><strong>Can</strong></td>
+      <td class="muted">Sign in, browse its own ticket list, open a ticket, read the comment thread.</td>
+    </tr>
+    <tr>
+      <td><strong>Cannot</strong></td>
+      <td class="muted">Create or close tickets, edit customer records, add users, export data, or reach any administrative screen.</td>
+    </tr>
+    <tr>
+      <td><strong>Should</strong></td>
+      <td class="muted">Only ever see the LumenSoft Sandbox tenant. If you find it showing you anything else, stop and tell us.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 style="margin-top:40px">Resetting a sandbox</h2>
+
+<p>
+  Sandboxes are torn down and rebuilt from seed on request, and automatically
+  after 30 days of inactivity. There is no backup to restore, so do not use one
+  as a staging environment for anything you care about.
+</p>
+
+<h2 style="margin-top:40px">Reporting a problem with a sandbox</h2>
+
+<p>
+  Support, as usual: <a href="mailto:support@lumensoft.example">support@lumensoft.example</a>.
+  Please include the sandbox name and what you were doing when it went wrong.
+</p>
+
+<hr style="border:0;border-top:1px solid var(--line);margin:48px 0">
+
+<p style="color:var(--muted);font-size:0.9375rem">
+  &larr; Back to <a href="../">LumenDocs</a>
+</p>
+
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="../../">Home</a>
+      <a href="../../portal/">LumenPortal</a>
+      <a href="https://github.com/Hr1s70v/LumenSoft">GitHub</a>
+    </div>
+    <div>
+      &copy; 2018&ndash;2026 LumenSoft EOOD &middot; Sofia, Bulgaria &middot;
+      Support: <a href="mailto:support@lumensoft.example">support@lumensoft.example</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
