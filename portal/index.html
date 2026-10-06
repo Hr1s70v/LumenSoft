@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — LumenPortal</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../">Lumen<span>Soft</span></a>
+    <nav class="site">
+      <a href="../docs/">Docs</a>
+      <a href="../#products">Products</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <form class="login" onsubmit="return false;">
+    <h1>LumenPortal</h1>
+    <p class="sub">Sign in to the support desk.</p>
+
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username" autofocus>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password">
+
+    <button type="submit">Sign in</button>
+
+    <div class="hint">
+      <strong>Staging environment.</strong> This is the LumenPortal staging
+      instance used for customer pilots and internal testing. It holds no
+      production data.
+      <br><br>
+      Customer pilots are provisioned a sandbox account. If you are setting up
+      a pilot and have not received credentials, see
+      <a href="../docs/guides/sandbox-setup.html">Sandbox setup</a>.
+      <br><br>
+      LumenSoft staff: you are already in the staff directory on the internal
+      network. This page is not it.
+    </div>
+  </form>
+
+  <p style="text-align:center;font-size:0.875rem;color:var(--muted);margin-bottom:64px">
+    Not the page you were looking for? &larr; <a href="../">Back to lumensoft</a>
+  </p>
+
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      &copy; 2018&ndash;2026 LumenSoft EOOD &middot; Sofia, Bulgaria &middot;
+      Support: <a href="mailto:support@lumensoft.example">support@lumensoft.example</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
