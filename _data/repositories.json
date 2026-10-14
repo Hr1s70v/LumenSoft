@@ -1,0 +1,36 @@
+{
+  "note": "Source of truth for the open source page. Anything with a language and no archived flag is public.",
+
+  "repositories": [
+    {
+      "name": "LumenSoft",
+      "description": "Public site, documentation, handbook and sample integrations.",
+      "language": "HTML",
+      "public": true,
+      "updated": "2026-10-28"
+    },
+    {
+      "name": "lumendesk-api-client",
+      "description": "Thin Python client for the LumenDesk API. Used in our sample integrations.",
+      "language": "Python",
+      "public": true,
+      "updated": "2026-09-14"
+    },
+    {
+      "name": "terraform-modules",
+      "description": "Internal Terraform modules. Deprecated, kept for the migration docs.",
+      "language": "HCL",
+      "public": true,
+      "archived": true,
+      "updated": "2024-06-02"
+    },
+    {
+      "name": "lumendesk-legacy",
+      "description": "The original 2018 ticketing service. Still running for a handful of long-standing customers.",
+      "language": "Python",
+      "public": true,
+      "archived": false,
+      "updated": "2025-11-03"
+    }
+  ]
+}

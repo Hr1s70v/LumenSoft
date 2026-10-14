@@ -1,0 +1,46 @@
+{
+  "note": "Source of truth for the product pages.",
+
+  "products": [
+    {
+      "id": "lumendesk",
+      "name": "LumenDesk",
+      "tagline": "Customer support that remembers everything",
+      "since": "2018",
+      "summary": "Ticketing, customer history, attachments and notifications. The product most of our customers actually buy.",
+      "features": [
+        "Tickets and customer history",
+        "Accounts and authentication",
+        "Customer dashboard",
+        "Attachments",
+        "Email and webhook notifications"
+      ]
+    },
+    {
+      "id": "lumenportal",
+      "name": "LumenPortal",
+      "tagline": "Where our customers' support teams work",
+      "since": "2020",
+      "summary": "The internal desk for support staff. Queues, internal notes, the knowledge base and the administrative tools.",
+      "features": [
+        "Internal tickets",
+        "Staff directory",
+        "Knowledge base",
+        "Administrative tools"
+      ]
+    },
+    {
+      "id": "lumendocs",
+      "name": "LumenDocs",
+      "tagline": "Documentation, when we keep it current",
+      "since": "2020",
+      "summary": "API reference, user manuals, release notes and migration guides.",
+      "features": [
+        "API reference",
+        "User manuals",
+        "Release notes",
+        "Migration guides"
+      ]
+    }
+  ]
+}

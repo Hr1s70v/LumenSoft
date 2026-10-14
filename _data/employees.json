@@ -1,0 +1,104 @@
+{
+  "note": "Source of truth for people pages. Accounts follow the convention documented in employee-handbook/onboarding/accounts.md. Handle is the company account name.",
+
+  "employees": [
+    {
+      "handle": "elena.petrova",
+      "name": "Elena Petrova",
+      "role": "Chief Executive Officer",
+      "team": "Leadership",
+      "joined": "2018-02-05",
+      "location": "Sofia"
+    },
+    {
+      "handle": "ivan.dimitrov",
+      "name": "Ivan Dimitrov",
+      "role": "Chief Technology Officer",
+      "team": "Leadership",
+      "joined": "2018-02-05",
+      "location": "Sofia"
+    },
+    {
+      "handle": "dimitar.vasilev",
+      "name": "Dimitar Vasilev",
+      "role": "Co-founder (left 2021)",
+      "team": "Former",
+      "joined": "2018-02-05",
+      "left": "2021-08-31",
+      "location": "Sofia",
+      "note": "Account retained on older systems."
+    },
+    {
+      "handle": "nikolay.georgiev",
+      "name": "Nikolay Georgiev",
+      "role": "Senior Backend Engineer",
+      "team": "Engineering",
+      "joined": "2019-04-15",
+      "location": "Sofia"
+    },
+    {
+      "handle": "maria.ivanova",
+      "name": "Maria Ivanova",
+      "role": "Frontend Engineer",
+      "team": "Engineering",
+      "joined": "2020-03-02",
+      "location": "Sofia"
+    },
+    {
+      "handle": "georgi.stoyanov",
+      "name": "Georgi Stoyanov",
+      "role": "DevOps Engineer",
+      "team": "Engineering",
+      "joined": "2021-01-11",
+      "location": "Sofia"
+    },
+    {
+      "handle": "kalina.yordanova",
+      "name": "Kalina Yordanova",
+      "role": "Technical Writer",
+      "team": "Product",
+      "joined": "2021-09-06",
+      "location": "Plovdiv"
+    },
+    {
+      "handle": "desislava.todorova",
+      "name": "Desislava Todorova",
+      "role": "Head of Customer Support",
+      "team": "Support",
+      "joined": "2019-06-03",
+      "location": "Sofia"
+    },
+    {
+      "handle": "viktor.iliev",
+      "name": "Viktor Iliev",
+      "role": "QA Engineer",
+      "team": "Engineering",
+      "joined": "2022-02-14",
+      "location": "Sofia"
+    },
+    {
+      "handle": "simeon.angelov",
+      "name": "Simeon Angelov",
+      "role": "Account Manager",
+      "team": "Sales",
+      "joined": "2020-10-19",
+      "location": "Sofia"
+    },
+    {
+      "handle": "radostina.dimova",
+      "name": "Radostina Dimova",
+      "role": "HR Manager",
+      "team": "Operations",
+      "joined": "2021-05-24",
+      "location": "Sofia"
+    },
+    {
+      "handle": "petar.kolev",
+      "name": "Petar Kolev",
+      "role": "Junior Software Engineer",
+      "team": "Engineering",
+      "joined": "2026-04-06",
+      "location": "Sofia"
+    }
+  ]
+}
