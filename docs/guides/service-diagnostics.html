@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service diagnostics — LumenDocs</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../">Lumen<span>Soft</span></a>
+    <nav class="site">
+      <a href="../">Docs</a>
+      <a href="../../portal/">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" style="max-width:760px;padding-top:48px;padding-bottom:64px">
+
+<p style="font-size:0.875rem;color:var(--muted)">
+  <a href="../">LumenDocs</a> &rsaquo; Guides &rsaquo; Service diagnostics
+</p>
+
+<h1 style="font-size:1.875rem;letter-spacing:-0.02em;margin-bottom:8px">Service diagnostics</h1>
+
+<p style="color:var(--muted);margin-top:0">
+  Last reviewed 2026-10-20 by Georgi Stoyanov.
+</p>
+
+<p>
+  The diagnostics console answers one question: is this host in the estate
+  answering. It is the check everybody on this team already knew how to run, with
+  a screen in front of it, and it exists because the check used to be run by
+  whoever happened to be at a terminal &mdash; from a laptop, on the office
+  network, by hand, and then described to everybody else in a message.
+</p>
+
+<p>
+  It shipped in LumenPortal 1.5 and it is one link from the portal's front door.
+  It is ours rather than the desk's: the support tools are Nikolay's and this is
+  not one of them. Nothing on the screen is specific to a customer, a ticket or a
+  case.
+</p>
+
+<div class="note">
+  <p style="margin:0 0 10px">
+    <strong>The check is made by the portal, not by your browser.</strong>
+  </p>
+  <p style="margin:0;color:var(--muted);font-size:0.9375rem">
+    The portal runs the estate's reachability probe from its own side of the
+    connection, which is the side that can see the estate. Your laptop being on
+    the office network is not what makes the answer meaningful, and it is not
+    required.
+  </p>
+</div>
+
+<h2 style="margin-top:40px">Where it is</h2>
+
+<p>
+  The portal's front door lists it, and so does the estate's own index, under the
+  name <code>diagnostics</code>. The index is the answer to "what does this place
+  run" &mdash; see the migration guide for what that is for &mdash; and a tool
+  that the estate runs belongs in it like anything else.
+</p>
+
+<h2 style="margin-top:40px">What it checks</h2>
+
+<p>
+  The console offers the estate's hosts by name, and takes an address typed in
+  for anything the index has not caught up with yet: a service added this
+  morning, a name that has changed, a container somebody is halfway through
+  bringing up. That second case is why there is a box as well as a list, and it
+  is the case the console was actually built for.
+</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td><strong>gateway</strong></td>
+      <td class="muted">The proxy in front of everything. If this does not answer, nothing else is reachable from outside the estate either.</td>
+    </tr>
+    <tr>
+      <td><strong>lumenportal</strong></td>
+      <td class="muted">The portal itself: the desk's front door, the index of what the estate runs, and the internal API alongside it.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  The probe is one ICMP echo request with a two-second deadline, and the console
+  shows you what it said &mdash; the probe's own lines, not a summary of them. A
+  name that does not resolve and a host that is down are different answers, and
+  the console does not flatten them into the same one. The probe itself is
+  installed in the portal's image rather than assumed to be on whatever machine
+  the portal is running on; that was the last thing on the ticket and it is the
+  reason the image changed with this release.
+</p>
+
+<h2 style="margin-top:40px">What it is not</h2>
+
+<ul>
+  <li>Not monitoring. It answers when you ask, and it keeps nothing.</li>
+  <li>Not a substitute for the internal index. If you want to know what the estate runs, ask the estate.</li>
+  <li>Not a diagnosis. It tells you whether a host answered; why it did not is somebody else's page.</li>
+</ul>
+
+<h2 style="margin-top:40px">Still to do on this page</h2>
+
+<ul style="color:var(--muted)">
+  <li>Nothing about what to do when a host does not answer. That is the on-call runbook, which is not public, and this page is not going to become it.</li>
+  <li>The probe is one command with a fixed packet count. Two people have asked for a second one and neither has said what for.</li>
+  <li>No history. If a host was flapping at three in the morning, this is the wrong tool and we do not have the right one.</li>
+  <li>Somebody should decide whether this belongs in LumenDocs at all. It is a page about an internal tool, and it has been public since the day it was written &mdash; the same question the migration guide ends on.</li>
+</ul>
+
+<hr style="border:0;border-top:1px solid var(--line);margin:48px 0">
+
+<p style="color:var(--muted);font-size:0.9375rem">
+  &larr; Back to <a href="../">LumenDocs</a>
+</p>
+
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="../../">Home</a>
+      <a href="../../portal/">LumenPortal</a>
+      <a href="https://github.com/Hr1s70v/LumenSoft">GitHub</a>
+    </div>
+    <div>
+      &copy; 2018&ndash;2026 LumenSoft EOOD &middot; Sofia, Bulgaria &middot;
+      Support: <a href="mailto:support@lumensoft.example">support@lumensoft.example</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
