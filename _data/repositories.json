@@ -1,13 +1,12 @@
 {
   "note": "Source of truth for the open source page. Anything with a language and no archived flag is public.",
-
   "repositories": [
     {
       "name": "LumenSoft",
       "description": "Public site, documentation, handbook and sample integrations.",
       "language": "HTML",
       "public": true,
-      "updated": "2026-10-28"
+      "updated": "2026-10-30"
     },
     {
       "name": "lumendesk-api-client",
