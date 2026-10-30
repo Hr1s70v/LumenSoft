@@ -31,6 +31,10 @@ read its own ticket history and nothing else.
 | `ticket-export` | Python | Exporting a customer's ticket history to CSV |
 | `webhook-relay` | Python | Receiving LumenDesk webhooks and forwarding them |
 | `status-board` | HTML/JS | A wallboard for open ticket counts |
+| `api-client` | Python | The REST API wrapper the other samples use |
+
+If you are here for the REST API rather than the web interface, start with
+[`api-client`](api-client/) — it is where the token exchange is written down.
 
 `ticket-export` is the one most people actually look at. It signs in as the
 shared sandbox account and downloads that tenant's history:
