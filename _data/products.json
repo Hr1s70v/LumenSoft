@@ -1,6 +1,5 @@
 {
   "note": "Source of truth for the product pages.",
-
   "products": [
     {
       "id": "lumendesk",
@@ -13,7 +12,8 @@
         "Accounts and authentication",
         "Customer dashboard",
         "Attachments",
-        "Email and webhook notifications"
+        "Email and webhook notifications",
+        "REST API"
       ]
     },
     {
