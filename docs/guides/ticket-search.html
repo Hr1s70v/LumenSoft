@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket search — LumenDocs</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../">Lumen<span>Soft</span></a>
+    <nav class="site">
+      <a href="../">Docs</a>
+      <a href="../../portal/">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" style="max-width:760px;padding-top:48px;padding-bottom:64px">
+
+<p style="font-size:0.875rem;color:var(--muted)">
+  <a href="../">LumenDocs</a> &rsaquo; Guides &rsaquo; Ticket search
+</p>
+
+<h1 style="font-size:1.875rem;letter-spacing:-0.02em;margin-bottom:8px">Ticket search</h1>
+
+<p style="color:var(--muted);margin-top:0">
+  Last reviewed 2026-10-30 by Desislava Todorova.
+</p>
+
+<p>
+  Support asked for a search box for years before anyone built one, mostly
+  because the answer to &ldquo;where is that ticket about the invoice&rdquo; was
+  to scroll. It went out with 4.2 and customers have been using it since.
+</p>
+
+<p>
+  This page is deliberately short, and it opens with the specification rather
+  than with the screen, because the specification is the part that matters.
+  What a search is <em>for</em> is a decision somebody made in advance and wrote
+  down. What the screen does is a description of how this version of it looks.
+</p>
+
+<div class="note">
+  <p style="margin:0 0 10px">
+    <strong>Search returns the tickets belonging to the account the caller is
+    signed in as.</strong>
+  </p>
+  <p style="margin:0;color:var(--muted);font-size:0.9375rem">
+    A customer who searches searches their own history, and nothing else. The
+    results are drawn from the same set of tickets the ticket list shows them,
+    and so is the count above them.
+  </p>
+</div>
+
+<p style="color:var(--muted);font-size:0.9375rem">
+  From LUM-1180, the specification this was built from, opened in November 2024
+  and signed off in June 2026.
+</p>
+
+<h2 style="margin-top:40px">What it matches</h2>
+
+<p>
+  The words you type, anywhere in a ticket's subject or in its message text.
+  Matching is on substrings rather than whole words, so <code>refund</code>
+  finds <em>refunds</em>, and it is not case sensitive. An empty box matches
+  everything the search is entitled to show you, which is what you get if you
+  press Search without typing anything.
+</p>
+
+<h2 style="margin-top:40px">Who sees what</h2>
+
+<table>
+  <tbody>
+    <tr>
+      <td><strong>Customers</strong></td>
+      <td class="muted">Their own tickets, on the account they are signed in as.</td>
+    </tr>
+    <tr>
+      <td><strong>Support staff</strong></td>
+      <td class="muted">Every customer's tickets, across every queue. That is the role, and it is deliberate &mdash; a support agent who could only search one customer at a time would be no better off than one scrolling.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  If you are a customer and a search shows you a ticket that is not on your
+  account, that is a bug, and we would like to hear about it. Please include
+  what you typed: <a href="mailto:support@lumensoft.example">support@lumensoft.example</a>.
+</p>
+
+<h2 style="margin-top:40px">Status</h2>
+
+<p>
+  A status filter went out with 4.2.1, a few weeks after the search box itself.
+  Pick a status and the results are limited to tickets in it; leave it on
+  <em>Any status</em> and it is not applied at all.
+</p>
+
+<h2 style="margin-top:40px">Still to do on this page</h2>
+
+<ul style="color:var(--muted)">
+  <li>The status filter is described above in three lines and deserves better than that.</li>
+  <li>No screenshots yet. Kalina has asked for all of LumenDocs at once, so this one is in a queue.</li>
+  <li>The section on what search matches was written from the specification and has not been checked against the released build.</li>
+</ul>
+
+<hr style="border:0;border-top:1px solid var(--line);margin:48px 0">
+
+<p style="color:var(--muted);font-size:0.9375rem">
+  &larr; Back to <a href="../">LumenDocs</a>
+</p>
+
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="../../">Home</a>
+      <a href="../../portal/">LumenPortal</a>
+      <a href="https://github.com/Hr1s70v/LumenSoft">GitHub</a>
+    </div>
+    <div>
+      &copy; 2018&ndash;2026 LumenSoft EOOD &middot; Sofia, Bulgaria &middot;
+      Support: <a href="mailto:support@lumensoft.example">support@lumensoft.example</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
